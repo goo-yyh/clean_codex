@@ -1,11 +1,13 @@
 # Clean Codex
 
-`clean_codex` 是一个 Rust library crate，用来实现基于以下规格的无状态、单会话 Agent 内核：
+`clean_codex` 现在同时是这个项目的仓库名和 crate 名。
+
+它是一个 Rust library crate，用来实现基于以下规格的无状态、单会话 Agent 内核：
 
 - `../youyou-agent/specs/0005_youyou_demand.md`
 - `../youyou-agent/specs/0006_youyou_agent_design_claude.md`
 
-当前版本优先落地一套可测试、可扩展的最小核心能力：
+当前仓库优先落地一套可测试、可扩展的最小核心能力：
 
 - 构建期注册 model provider、tool、skill、plugin、session storage、memory storage
 - 单活 session 槽位
@@ -50,6 +52,12 @@ cargo test
 ```
 
 当前 crate 在 `src/support/in_memory.rs` 中提供了内存版适配器，适合做本地测试、嵌入式 demo 和协议验证。
+
+## 命名说明
+
+- 仓库名：`clean_codex`
+- crate 名：`clean_codex`
+- 包清单：`Cargo.toml`
 
 ## 说明
 

@@ -1,11 +1,13 @@
 # Clean Codex
 
-`clean_codex` is a Rust library crate that implements a stateless, single-session agent kernel based on the requirements in:
+`clean_codex` is both the repository name and the crate name of this project.
+
+It is a Rust library crate that implements a stateless, single-session agent kernel based on the requirements in:
 
 - `../youyou-agent/specs/0005_youyou_demand.md`
 - `../youyou-agent/specs/0006_youyou_agent_design_claude.md`
 
-It focuses on a small but testable core:
+The current repository focuses on a small but testable core:
 
 - build-time registration for model providers, tools, skills, plugins, session storage, and memory storage
 - a single active session slot
@@ -47,6 +49,12 @@ cargo test
 ```
 
 The crate currently exposes in-memory adapters in `src/support/in_memory.rs`, which are useful for local tests and embedding demos.
+
+## Naming
+
+- Repository name: `clean_codex`
+- Crate name: `clean_codex`
+- Package manifest: `Cargo.toml`
 
 ## Notes
 
