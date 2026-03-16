@@ -1,15 +1,15 @@
 mod common;
 
-use claude_codex::AgentBuilder;
-use claude_codex::AgentConfig;
-use claude_codex::ChatEvent;
-use claude_codex::FinishReason;
-use claude_codex::MessageStatus;
-use claude_codex::SessionStorage;
-use claude_codex::TurnOutcome;
-use claude_codex::domain::event::AgentEvent;
-use claude_codex::domain::ledger::SessionEventPayload;
-use claude_codex::support::in_memory::InMemorySessionStorage;
+use clean_codex::AgentBuilder;
+use clean_codex::AgentConfig;
+use clean_codex::ChatEvent;
+use clean_codex::FinishReason;
+use clean_codex::MessageStatus;
+use clean_codex::SessionStorage;
+use clean_codex::TurnOutcome;
+use clean_codex::domain::event::AgentEvent;
+use clean_codex::domain::ledger::SessionEventPayload;
+use clean_codex::support::in_memory::InMemorySessionStorage;
 use common::PatchArgsPlugin;
 use common::RecordingTool;
 use common::TestProvider;
@@ -30,8 +30,8 @@ async fn tool_call_arguments_use_effective_arguments_and_events_are_sequenced() 
         "provider",
         "gpt-test",
         [
-            claude_codex::ProviderCapability::ToolUse,
-            claude_codex::ProviderCapability::Streaming,
+            clean_codex::ProviderCapability::ToolUse,
+            clean_codex::ProviderCapability::Streaming,
         ],
         vec![
             vec![
@@ -132,7 +132,7 @@ async fn storage_failure_does_not_advance_in_memory_ledger_sequence() {
     let provider = TestProvider::new(
         "provider",
         "gpt-test",
-        [claude_codex::ProviderCapability::Streaming],
+        [clean_codex::ProviderCapability::Streaming],
         vec![vec![
             Ok(ChatEvent::TextDelta {
                 text: "ok".to_string(),

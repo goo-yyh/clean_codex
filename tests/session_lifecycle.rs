@@ -1,12 +1,12 @@
 mod common;
 
-use claude_codex::AgentBuilder;
-use claude_codex::AgentConfig;
-use claude_codex::SessionListQuery;
-use claude_codex::SessionStorage;
-use claude_codex::domain::ledger::SESSION_PROFILE_KEY;
-use claude_codex::domain::ledger::SessionEventPayload;
-use claude_codex::support::in_memory::InMemorySessionStorage;
+use clean_codex::AgentBuilder;
+use clean_codex::AgentConfig;
+use clean_codex::SessionListQuery;
+use clean_codex::SessionStorage;
+use clean_codex::domain::ledger::SESSION_PROFILE_KEY;
+use clean_codex::domain::ledger::SessionEventPayload;
+use clean_codex::support::in_memory::InMemorySessionStorage;
 use common::AbortSessionStartPlugin;
 use common::TestProvider;
 

@@ -1,9 +1,9 @@
 mod common;
 
-use claude_codex::AgentBuilder;
-use claude_codex::AgentConfig;
-use claude_codex::AgentErrorCode;
-use claude_codex::SkillDefinition;
+use clean_codex::AgentBuilder;
+use clean_codex::AgentConfig;
+use clean_codex::AgentErrorCode;
+use clean_codex::SkillDefinition;
 use common::RecordingTool;
 use common::TestProvider;
 

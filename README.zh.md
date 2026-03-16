@@ -1,6 +1,6 @@
-# Claude Codex
+# Clean Codex
 
-`claude_codex` 是一个 Rust library crate，用来实现基于以下规格的无状态、单会话 Agent 内核：
+`clean_codex` 是一个 Rust library crate，用来实现基于以下规格的无状态、单会话 Agent 内核：
 
 - `../youyou-agent/specs/0005_youyou_demand.md`
 - `../youyou-agent/specs/0006_youyou_agent_design_claude.md`

@@ -2,24 +2,24 @@
 
 use async_trait::async_trait;
 use chrono::Utc;
-use claude_codex::BeforeToolUsePatch;
-use claude_codex::ChatEvent;
-use claude_codex::ContentBlock;
-use claude_codex::FinishReason;
-use claude_codex::HookKind;
-use claude_codex::HookOutcome;
-use claude_codex::ModelInfo;
-use claude_codex::Plugin;
-use claude_codex::PluginDescriptor;
-use claude_codex::ProviderCapability;
-use claude_codex::ToolDescriptor;
-use claude_codex::ToolHandler;
-use claude_codex::ToolInput;
-use claude_codex::ToolOutput;
-use claude_codex::domain::hook::SessionStartPayload;
-use claude_codex::domain::model::ProviderError;
-use claude_codex::ports::model::ChatEventStream;
-use claude_codex::ports::model::ModelProvider;
+use clean_codex::BeforeToolUsePatch;
+use clean_codex::ChatEvent;
+use clean_codex::ContentBlock;
+use clean_codex::FinishReason;
+use clean_codex::HookKind;
+use clean_codex::HookOutcome;
+use clean_codex::ModelInfo;
+use clean_codex::Plugin;
+use clean_codex::PluginDescriptor;
+use clean_codex::ProviderCapability;
+use clean_codex::ToolDescriptor;
+use clean_codex::ToolHandler;
+use clean_codex::ToolInput;
+use clean_codex::ToolOutput;
+use clean_codex::domain::hook::SessionStartPayload;
+use clean_codex::domain::model::ProviderError;
+use clean_codex::ports::model::ChatEventStream;
+use clean_codex::ports::model::ModelProvider;
 use futures::stream;
 use serde_json::Value;
 use std::collections::BTreeSet;
@@ -33,7 +33,7 @@ pub struct TestProvider {
     provider_id: String,
     models: Vec<ModelInfo>,
     responses: Arc<Mutex<VecDeque<Vec<Result<ChatEvent, ProviderError>>>>>,
-    requests: Arc<Mutex<Vec<claude_codex::ChatRequest>>>,
+    requests: Arc<Mutex<Vec<clean_codex::ChatRequest>>>,
 }
 
 impl TestProvider {
@@ -56,7 +56,7 @@ impl TestProvider {
         }
     }
 
-    pub async fn requests(&self) -> Vec<claude_codex::ChatRequest> {
+    pub async fn requests(&self) -> Vec<clean_codex::ChatRequest> {
         self.requests.lock().await.clone()
     }
 }
@@ -73,7 +73,7 @@ impl ModelProvider for TestProvider {
 
     async fn chat(
         &self,
-        request: claude_codex::ChatRequest,
+        request: clean_codex::ChatRequest,
         _cancel: CancellationToken,
     ) -> Result<ChatEventStream, ProviderError> {
         self.requests.lock().await.push(request);
@@ -126,7 +126,7 @@ impl ToolHandler for RecordingTool {
         &self,
         input: ToolInput,
         _cancel: CancellationToken,
-    ) -> Result<ToolOutput, claude_codex::AgentError> {
+    ) -> Result<ToolOutput, clean_codex::AgentError> {
         self.calls.lock().await.push(input.arguments.clone());
         Ok(ToolOutput {
             content: format!("tool:{}", input.arguments),
@@ -163,8 +163,8 @@ impl Plugin for PatchArgsPlugin {
 
     async fn on_before_tool_use(
         &self,
-        _payload: claude_codex::domain::hook::BeforeToolUsePayload,
-    ) -> Result<HookOutcome<BeforeToolUsePatch>, claude_codex::AgentError> {
+        _payload: clean_codex::domain::hook::BeforeToolUsePayload,
+    ) -> Result<HookOutcome<BeforeToolUsePatch>, clean_codex::AgentError> {
         Ok(HookOutcome::ContinueWith(BeforeToolUsePatch {
             arguments: self.replacement.clone(),
         }))
@@ -197,7 +197,7 @@ impl Plugin for AbortSessionStartPlugin {
     async fn on_session_start(
         &self,
         _payload: SessionStartPayload,
-    ) -> Result<HookOutcome<()>, claude_codex::AgentError> {
+    ) -> Result<HookOutcome<()>, clean_codex::AgentError> {
         Ok(HookOutcome::Abort {
             reason: "session start rejected".to_string(),
         })

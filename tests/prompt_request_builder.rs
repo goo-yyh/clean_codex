@@ -1,18 +1,18 @@
-use claude_codex::AgentConfig;
-use claude_codex::ContentBlock;
-use claude_codex::RequestContext;
-use claude_codex::ResolvedSessionConfig;
-use claude_codex::SessionPinnedConfig;
-use claude_codex::SkillDefinition;
-use claude_codex::application::prompt_builder::PromptBuilder;
-use claude_codex::application::request_builder::ChatRequestBuilder;
-use claude_codex::application::request_builder::RequestBuildOptions;
-use claude_codex::domain::config::SessionRuntimePolicy;
-use claude_codex::domain::content::Message;
-use claude_codex::domain::error::AgentErrorCode;
-use claude_codex::domain::model::ModelInfo;
-use claude_codex::domain::plugin::PluginDescriptor;
-use claude_codex::domain::tool::ToolDescriptor;
+use clean_codex::AgentConfig;
+use clean_codex::ContentBlock;
+use clean_codex::RequestContext;
+use clean_codex::ResolvedSessionConfig;
+use clean_codex::SessionPinnedConfig;
+use clean_codex::SkillDefinition;
+use clean_codex::application::prompt_builder::PromptBuilder;
+use clean_codex::application::request_builder::ChatRequestBuilder;
+use clean_codex::application::request_builder::RequestBuildOptions;
+use clean_codex::domain::config::SessionRuntimePolicy;
+use clean_codex::domain::content::Message;
+use clean_codex::domain::error::AgentErrorCode;
+use clean_codex::domain::model::ModelInfo;
+use clean_codex::domain::plugin::PluginDescriptor;
+use clean_codex::domain::tool::ToolDescriptor;
 use std::collections::BTreeSet;
 use std::collections::HashMap;
 
@@ -83,7 +83,7 @@ fn skill_list_only_contains_allow_implicit_invocation() {
 #[test]
 fn image_requires_vision_capability() {
     let result = ChatRequestBuilder::build(
-        &claude_codex::application::prompt_builder::RenderedPrompt {
+        &clean_codex::application::prompt_builder::RenderedPrompt {
             system_prompt: "system".to_string(),
         },
         &RequestContext {
@@ -111,7 +111,7 @@ fn image_requires_vision_capability() {
 #[test]
 fn tool_definitions_only_exist_in_request_tools_and_file_content_stays_text_only() {
     let request = ChatRequestBuilder::build(
-        &claude_codex::application::prompt_builder::RenderedPrompt {
+        &clean_codex::application::prompt_builder::RenderedPrompt {
             system_prompt: "system".to_string(),
         },
         &RequestContext {
@@ -132,7 +132,7 @@ fn tool_definitions_only_exist_in_request_tools_and_file_content_stays_text_only
             model_id: "gpt-test".to_string(),
             display_name: "Test".to_string(),
             context_window: 32_000,
-            capabilities: [claude_codex::ProviderCapability::ToolUse]
+            capabilities: [clean_codex::ProviderCapability::ToolUse]
                 .into_iter()
                 .collect(),
         },

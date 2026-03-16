@@ -83,7 +83,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "claude_codex"
+name = "clean_codex"
 version = "0.1.0"
 dependencies = [
  "async-trait",

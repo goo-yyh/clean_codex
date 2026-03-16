@@ -1,6 +1,6 @@
-# Claude Codex
+# Clean Codex
 
-`claude_codex` is a Rust library crate that implements a stateless, single-session agent kernel based on the requirements in:
+`clean_codex` is a Rust library crate that implements a stateless, single-session agent kernel based on the requirements in:
 
 - `../youyou-agent/specs/0005_youyou_demand.md`
 - `../youyou-agent/specs/0006_youyou_agent_design_claude.md`
